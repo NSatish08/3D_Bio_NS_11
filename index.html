@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tech World Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Oswald:wght@700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet" />
+    <link rel="icon" href="https://image2url.com/r2/default/images/1771951746693-c86fa77b-d2fe-4b74-99db-de910d3bd571.jpg" />
+    <style>
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+        }
+        body {
+            background-color: #050505;
+            color: #d4af37;
+            overflow: hidden;
+            height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+            animation: bodyEntrance 5s ease-in-out forwards;
+            position: relative;
+        }
+        @keyframes bodyEntrance {
+            0% { opacity: 0; transform: scale(1.1); filter: blur(10px); }
+            100% { opacity: 1; transform: scale(1); filter: blur(0); }
+        }
+        /* Container behind all content for background */
+        .bg-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            z-index: -5;
+            background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+        }
+        /* Animated dots network background */
+        canvas#networkCanvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            pointer-events: none;
+            z-index: -4;
+        }
+        /* Logos floating with subtle animations */
+        .logos-container {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            overflow: visible;
+            z-index: -3;
+        }
+
+        .logo {
+            position: absolute;
+            width: 80px; /* increased from 50px */
+            height: 80px; /* increased from 50px */
+            opacity: 0.15;
+            filter: drop-shadow(0 0 3px #ffd700);
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            animation-name: floatMove;
+        }
+
+        @keyframes floatMove {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            50% { transform: translate(15px, -15px) rotate(15deg) scale(1.1);}
+            100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+        }
+
+        .logo:nth-child(1)  { top: 10%; left: 15%;  animation-duration: 25s;  animation-delay: 0s; }
+        .logo:nth-child(2)  { top: 30%; left: 70%;  animation-duration: 30s;  animation-delay: 3s; }
+        .logo:nth-child(3)  { top: 50%; left: 40%;  animation-duration: 28s;  animation-delay: 6s; }
+        .logo:nth-child(4)  { top: 60%; left: 90%;  animation-duration: 32s;  animation-delay: 2s; }
+        .logo:nth-child(5)  { top: 80%; left: 20%;  animation-duration: 35s;  animation-delay: 5s; }
+        .logo:nth-child(6)  { top: 40%; left: 10%;  animation-duration: 22s;  animation-delay: 7s; }
+        .logo:nth-child(7)  { top: 80%; left: 70%;  animation-duration: 29s;  animation-delay: 1s; }
+        .logo:nth-child(8)  { top: 20%; left: 50%;  animation-duration: 27s;  animation-delay: 4s; }
+        .logo:nth-child(9)  { top: 65%; left: 30%;  animation-duration: 33s;  animation-delay: 8s; }
+        .logo:nth-child(10) { top: 15%; left: 80%;  animation-duration: 24s;  animation-delay: 9s; }
+        .logo:nth-child(even) {
+            animation-direction: normal;
+        }
+        .logo:nth-child(odd) {
+            animation-direction: reverse;
+        }
+
+        header {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            z-index: 100;
+            font-size: 0.85rem;
+        }
+        .logo-space {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            letter-spacing: 5px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-space img {
+            height: 48px;
+            width: 48px;
+            object-fit: contain;
+            border-radius: 6px;
+            box-shadow:
+                0 0 10px #d4af37,
+                0 0 20px #ffd700;
+            transition: transform 0.3s;
+        }
+        .logo-space img:hover {
+            transform: scale(1.1);
+            box-shadow:
+                0 0 20px #f0e68c,
+                0 0 30px #ffea00;
+        }
+        .top-btns {
+            display: flex;
+            gap: 10px;
+        }
+        .gold-btn {
+            background: #d4af37;
+            color: #fff;
+            border: none;
+            padding: 7px 20px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-shadow:
+                0 0 5px #f00,
+                0 0 10px #0f0,
+                0 0 15px #00f,
+                0 0 20px #ff0;
+            box-shadow:
+                0 0 5px #f00,
+                0 0 10px #0f0,
+                0 0 15px #00f,
+                0 0 20px #ff0;
+        }
+        .gold-btn:hover {
+            background: #fff;
+            color: #d4af37;
+        }
+        .character-container {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+            /* Highlight border around image */
+            box-shadow: 0 0 30px 6px #d4af37;
+            border-radius: 12px;
+        }
+        .character-img {
+            height: 100%;
+            width: auto;
+            content: url('https://image2url.com/r2/default/images/1771951104386-af4df523-a17c-48d7-9dae-a16bde755d02.png');
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+            opacity: 0.8;
+            filter: grayscale(30%) contrast(1.1);
+            border-radius: 12px;
+        }
+        .side-text {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 12%;
+            font-size: 0.7rem;
+            letter-spacing: 5px;
+            color: #d4af37;
+            z-index: 5;
+            text-transform: uppercase;
+        }
+        .hero-section {
+            position: absolute;
+            bottom: 0; width: 100%;
+            text-align: center;
+            padding-bottom: 5vh;
+            z-index: 10;
+        }
+        .hero-section h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 9vw;
+            line-height: 0.85;
+            color: #d4af37;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .submit-trigger {
+            background: transparent;
+            border: 1px solid #d4af37;
+            color: #fff;
+            padding: 15px 50px;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: 0.5s;
+            text-shadow:
+                0 0 5px #f00,
+                0 0 10px #0f0,
+                0 0 15px #00f,
+                0 0 20px #ff0;
+            box-shadow:
+                0 0 5px #f00,
+                0 0 10px #0f0,
+                0 0 15px #00f,
+                0 0 20px #ff0;
+        }
+        .submit-trigger:hover {
+            background: #d4af37;
+            color: #000;
+            box-shadow: none;
+            text-shadow: none;
+        }
+        /* Info box for actions */
+        #info-box {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            max-width: 300px;
+            background: rgba(212, 175, 55, 0.9);
+            color: #000;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow:
+                0 0 10px #f00,
+                0 0 15px #0f0,
+                0 0 20px #00f,
+                0 0 25px #ff0;
+            z-index: 150;
+            display: none;
+            user-select: none;
+            cursor: default;
+        }
+        #info-box.closeable:hover {
+            cursor: pointer;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-container" aria-hidden="true">
+        <canvas id="networkCanvas"></canvas>
+
+        <div class="logos-container">
+            <img class="logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" style="filter: invert(90%) sepia(12%) saturate(653%) hue-rotate(42deg) brightness(85%) contrast(90%);">
+            <img class="logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" style="filter: invert(90%) sepia(15%) saturate(636%) hue-rotate(170deg) brightness(85%) contrast(90%);">
+            <img class="logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" style="filter: invert(90%) sepia(15%) saturate(636%) hue-rotate(5deg) brightness(85%) contrast(90%);">
+            <img class="logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" style="filter: invert(90%) sepia(15%) saturate(636%) hue-rotate(180deg) brightness(85%) contrast(90%);">
+            <img class="logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" style="filter: invert(90%) sepia(15%) saturate(636%) hue-rotate(310deg) brightness(85%) contrast(90%);">
+            <img class="logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" style="filter: invert(80%) sepia(100%) saturate(400%) hue-rotate(180deg) brightness(90%) contrast(90%);">
+            <img class="logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" style="filter: invert(90%) sepia(15%) saturate(636%) hue-rotate(90deg) brightness(85%) contrast(90%);">
+            <img class="logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" style="filter: invert(90%) sepia(15%) saturate(636%) hue-rotate(200deg) brightness(85%) contrast(90%);">
+            <img class="logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" style="filter: invert(90%) sepia(15%) saturate(636%) hue-rotate(340deg) brightness(85%) contrast(90%);">
+            <img class="logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" style="filter: invert(90%) sepia(15%) saturate(636%) hue-rotate(200deg) brightness(85%) contrast(90%);">
+        </div>
+    </div>
+
+    <header>
+        <div class="logo-space">
+            <img src="https://image2url.com/r2/default/images/1771951746693-c86fa77b-d2fe-4b74-99db-de910d3bd571.jpg" alt="Tech Logo" />
+          
+        </div>
+        <div class="top-btns">
+            <button class="gold-btn" id="about-btn">1 - ABOUT</button>
+            <button class="gold-btn" id="howto-btn">2 - HOW TO PLAY</button>
+        </div>
+    </header>
+
+    <div class="side-text">
+        <div>WE ARE</div>
+        <div> AN 3d portfolio game</div>
+    </div>
+
+    <div class="character-container" aria-label="Highlighted image">
+        <div class="character-img"></div>
+    </div>
+
+    <main class="hero-section">
+        <h1>Welcome<br>To my 3d <br>pORTFOLIO</h1>
+        <form action="https://nsatish08.github.io/3D_NS_10/" target="_blank" aria-label="Initialize Action and start the portfolio">
+            <button type="submit" class="submit-trigger" id="initialize-btn">INITIALIZE ACTION</button>
+        </form>
+    </main>
+
+    <div id="info-box" class="closeable" title="Click to close"></div>
+
+    <!-- Background music: free ambient electronic track -->
+    <audio id="bgm" src="https://cdn.pixabay.com/download/audio/2023/03/13/audio_7158c3fdbd.mp3?filename=futuristic-tech-ambient-13492.mp3" autoplay loop muted></audio>
+
+    <script>
+        // Network dots canvas background
+        const canvas = document.getElementById('networkCanvas');
+        const ctx = canvas.getContext('2d');
+        let W, H;
+        let nodes = [];
+        let maxDistance = 150;
+
+        function resizeCanvas() {
+            W = window.innerWidth;
+            H = window.innerHeight;
+            canvas.width = W;
+            canvas.height = H;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Node {
+            constructor() {
+                this.x = Math.random() * W;
+                this.y = Math.random() * H;
+                this.vx = (Math.random() - 0.5) * 0.3;
+                this.vy = (Math.random() - 0.5) * 0.3;
+                this.radius = 2;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > W) this.vx *= -1;
+                if (this.y < 0 || this.y > H) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#d4af37';
+                ctx.fill();
+            }
+        }
+
+        function drawLine(n1, n2, dist) {
+            let alpha = 1 - dist / maxDistance;
+            ctx.strokeStyle = `rgba(212, 175, 55, ${alpha * 0.5})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(n1.x, n1.y);
+            ctx.lineTo(n2.x, n2.y);
+            ctx.stroke();
+        }
+
+        function initNodes(num = 70) {
+            nodes = [];
+            for (let i = 0; i < num; i++) {
+                nodes.push(new Node());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, W, H);
+            for (let node of nodes) {
+                node.update();
+                node.draw();
+            }
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    let dist = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+                    if (dist < maxDistance) {
+                        drawLine(nodes[i], nodes[j], dist);
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        initNodes();
+        animate();
+
+        // Audio enable on user interaction
+        const bgm = document.getElementById('bgm');
+        function enableAudio() {
+            if (bgm.paused) {
+                bgm.muted = false;
+                bgm.play();
+            }
+            window.removeEventListener('click', enableAudio);
+            window.removeEventListener('keydown', enableAudio);
+        }
+        window.addEventListener('click', enableAudio);
+        window.addEventListener('keydown', enableAudio);
+
+        // Info box and button logic
+        const infoBox = document.getElementById('info-box');
+        const aboutBtn = document.getElementById('about-btn');
+        const howtoBtn = document.getElementById('howto-btn');
+        const initBtn = document.getElementById('initialize-btn');
+
+        aboutBtn.addEventListener('click', () => {
+            showInfo(
+                "The project is a 3D interactive portfolio experience where users explore a virtual world by driving a " +
+                "vehicle through different themed locations. When the portfolio opens, the player starts at the center area, " +
+                "where a short bio automatically appears for a few seconds."
+            );
+        });
+
+        howtoBtn.addEventListener('click', () => {
+            showInfo(
+                "1. Click on INITIALIZE ACTION<br>" +
+                "2. Start driving car<br>" +
+                "3. Move to the rings to explore more about me"
+            );
+        });
+
+        let stepStarted = false;
+
+        initBtn.addEventListener('click', () => {
+            if (!stepStarted) {
+                stepStarted = true;
+                showInfo("Step 1: INITIALIZE ACTION clicked! Redirecting...");
+            } else {
+                showInfo("You have already initialized. Please proceed.");
+            }
+        });
+
+        infoBox.addEventListener('click', () => {
+            infoBox.style.display = 'none';
+        });
+
+        function showInfo(text) {
+            infoBox.innerHTML = text;
+            infoBox.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
